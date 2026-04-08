@@ -51,3 +51,35 @@ def test_remove_book_invalid():
     collection = BookCollection()
     result = collection.remove_book("Nonexistent Book")
     assert result is False
+
+
+def test_search_books_matches_title_partial_case_insensitive():
+    collection = BookCollection()
+    collection.add_book("The Hobbit", "J.R.R. Tolkien", 1937)
+    collection.add_book("Dune", "Frank Herbert", 1965)
+
+    results = collection.search_books("hob")
+
+    assert len(results) == 1
+    assert results[0].title == "The Hobbit"
+
+
+def test_search_books_matches_author_partial_case_insensitive():
+    collection = BookCollection()
+    collection.add_book("Dune", "Frank Herbert", 1965)
+    collection.add_book("Children of Dune", "Frank Herbert", 1976)
+    collection.add_book("Neuromancer", "William Gibson", 1984)
+
+    results = collection.search_books("HERB")
+
+    assert len(results) == 2
+    assert {book.title for book in results} == {"Dune", "Children of Dune"}
+
+
+def test_search_books_returns_empty_list_when_no_matches():
+    collection = BookCollection()
+    collection.add_book("Dune", "Frank Herbert", 1965)
+
+    results = collection.search_books("Asimov")
+
+    assert results == []

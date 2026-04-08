@@ -44,6 +44,19 @@ class BookCollection:
     def list_books(self) -> List[Book]:
         return self.books
 
+    def search_books(self, query: str) -> List[Book]:
+        """Find books whose title or author contains the given query."""
+        normalized_query = query.strip().lower()
+        if not normalized_query:
+            return []
+
+        return [
+            book
+            for book in self.books
+            if normalized_query in book.title.lower()
+            or normalized_query in book.author.lower()
+        ]
+
     def find_book_by_title(self, title: str) -> Optional[Book]:
         for book in self.books:
             if book.title.lower() == title.lower():

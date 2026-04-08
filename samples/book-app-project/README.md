@@ -3,7 +3,7 @@
 *(This README is intentionally rough so you can improve it with GitHub Copilot CLI)*
 
 A Python app for managing books you have or want to read.
-It can add, remove, and list books. Also mark them as read.
+It can add, remove, list, and search books. Also mark them as read.
 
 ---
 
@@ -34,6 +34,8 @@ python book_app.py find
 python book_app.py remove
 python book_app.py help
 ```
+
+The `find` command now searches by **title or author** using a case-insensitive partial match.
 
 ## Running Tests
 
