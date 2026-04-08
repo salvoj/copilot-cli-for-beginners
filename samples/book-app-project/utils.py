@@ -27,7 +27,13 @@ def get_user_choice() -> str:
 
 
 def get_book_details():
-    title = input("Enter book title: ").strip()
+    while True:
+        title = input("Enter book title: ").strip()
+        if title:
+            break
+
+        print("Title cannot be empty.")
+
     author = input("Enter author: ").strip()
 
     year_input = input("Enter publication year: ").strip()
