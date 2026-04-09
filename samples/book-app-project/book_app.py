@@ -2,25 +2,13 @@ import sys
 from typing import Callable
 
 from books import Book, BookCollection
+from utils import show_books
 
 
 # Global collection instance
 collection = BookCollection()
 
 
-def show_books(books: list[Book]) -> None:
-    """Display books in a user-friendly format."""
-    if not books:
-        print("No books found.")
-        return
-
-    print("\nYour Book Collection:\n")
-
-    for index, book in enumerate(books, start=1):
-        status = "✓" if book.read else " "
-        print(f"{index}. [{status}] {book.title} by {book.author} ({book.year})")
-
-    print()
 
 
 def handle_list() -> None:
@@ -31,15 +19,36 @@ def handle_list() -> None:
 def handle_add() -> None:
     print("\nAdd a New Book\n")
 
-    title = input("Title: ").strip()
-    author = input("Author: ").strip()
-    year_str = input("Year: ").strip()
+    while True:
+        title = input("Title: ").strip()
+        if title:
+            break
+        print("Title cannot be empty.")
+
+    while True:
+        author = input("Author: ").strip()
+        if author:
+            break
+        print("Author cannot be empty.")
+
+    while True:
+        year_str = input("Year: ").strip()
+        if not year_str:
+            print("Year cannot be empty.")
+            continue
+        try:
+            year = int(year_str)
+            if year <= 0:
+                print("Year must be a positive integer.")
+                continue
+            break
+        except ValueError:
+            print("Year must be a valid integer.")
 
     try:
-        year = int(year_str) if year_str else 0
         collection.add_book(title, author, year)
         print("\nBook added successfully.\n")
-    except ValueError as e:
+    except Exception as e:
         print(f"\nError: {e}\n")
 
 
