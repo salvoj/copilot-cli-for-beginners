@@ -66,19 +66,34 @@ def show_help() -> None:
 Book Collection Helper
 
 Commands:
-  list     - Show all books
-  add      - Add a new book
-  remove   - Remove a book by title
-  find     - Search books by title or author
-  help     - Show this help message
+  list           - Show all books
+  add            - Add a new book
+  remove         - Remove a book by title
+  find           - Search books by title or author
+  list_by_year   - List books by publication year range (usage: list_by_year <start> <end>)
+  help           - Show this help message
 """)
 
+
+def handle_list_by_year() -> None:
+    if len(sys.argv) < 4:
+        print("Usage: list_by_year <start> <end>")
+        return
+    try:
+        start = int(sys.argv[2])
+        end = int(sys.argv[3])
+    except ValueError:
+        print("Start and end years must be integers.")
+        return
+    books = collection.list_by_year(start, end)
+    show_books(books)
 
 COMMAND_HANDLERS: dict[str, Callable[[], None]] = {
     "list": handle_list,
     "add": handle_add,
     "remove": handle_remove,
     "find": handle_find,
+    "list_by_year": handle_list_by_year,
     "help": show_help,
 }
 

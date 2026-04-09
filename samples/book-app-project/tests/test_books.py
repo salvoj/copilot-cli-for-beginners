@@ -83,3 +83,31 @@ def test_search_books_returns_empty_list_when_no_matches():
     results = collection.search_books("Asimov")
 
     assert results == []
+
+def test_list_by_year_inclusive():
+    collection = BookCollection()
+    collection.books = [
+        books.Book(title="Book1", author="A", year=1990),
+        books.Book(title="Book2", author="B", year=2000),
+        books.Book(title="Book3", author="C", year=2010),
+    ]
+    # Inclusive range
+    results = collection.list_by_year(1990, 2000)
+    assert {b.title for b in results} == {"Book1", "Book2"}
+
+def test_list_by_year_empty_when_no_match():
+    collection = BookCollection()
+    collection.books = [
+        books.Book(title="Book1", author="A", year=1990),
+        books.Book(title="Book2", author="B", year=2000),
+    ]
+    results = collection.list_by_year(2011, 2020)
+    assert results == []
+
+def test_list_by_year_start_greater_than_end():
+    collection = BookCollection()
+    collection.books = [
+        books.Book(title="Book1", author="A", year=1990),
+    ]
+    results = collection.list_by_year(2000, 1990)
+    assert results == []

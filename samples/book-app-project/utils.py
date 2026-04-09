@@ -1,4 +1,4 @@
-def print_menu():
+def print_menu() -> None:
     print("\n📚 Book Collection App")
     print("1. Add a book")
     print("2. List books")
@@ -26,7 +26,16 @@ def get_user_choice() -> str:
         return choice
 
 
-def get_book_details():
+def get_book_details() -> tuple[str, str, int]:
+    """
+    Prompt the user for book details: title, author, and publication year.
+
+    Returns:
+        tuple: (title, author, year)
+            title (str): The book title (non-empty, user is re-prompted until provided).
+            author (str): The book author (may be empty).
+            year (int): The publication year. If input is invalid, defaults to 0.
+    """
     while True:
         title = input("Enter book title: ").strip()
         if title:
@@ -46,7 +55,9 @@ def get_book_details():
     return title, author, year
 
 
-def print_books(books):
+from typing import Sequence, Any
+
+def print_books(books: Sequence[Any]) -> None:
     if not books:
         print("No books in your collection.")
         return
