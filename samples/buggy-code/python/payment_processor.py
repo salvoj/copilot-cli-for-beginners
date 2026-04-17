@@ -7,7 +7,7 @@ import sqlite3
 from decimal import Decimal
 
 # BUG 1: API key hardcoded (should be in env vars)
-STRIPE_API_KEY = "sk_test_4eC39HqLyjWDarjtT1zdp7dc"
+
 
 
 # BUG 2: No input validation

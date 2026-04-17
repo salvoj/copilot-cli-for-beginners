@@ -5,7 +5,7 @@
 const stripe = require('stripe');
 
 // BUG 1: API key hardcoded (should be in env vars)
-const stripeClient = stripe('sk_test_4eC39HqLyjWDarjtT1zdp7dc');
+
 
 // BUG 2: No input validation
 async function processPayment(amount, currency, cardToken) {
